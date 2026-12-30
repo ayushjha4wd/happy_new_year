@@ -67,7 +67,7 @@ export function NavigationBar({
                 isLight ? 'text-wine-900/60' : 'text-champagne-200/70'
               }`}
             >
-              A Little Romance
+              A New Beginning
             </span>
           </button>
 
