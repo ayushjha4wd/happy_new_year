@@ -95,6 +95,7 @@ export default function App() {
             <HeroGarden
               content={config.hero}
               countdownTargetIso={config.countdownTargetIso}
+              petalsEnabled={config.effects.petals}
             />
           )}
 
@@ -120,6 +121,7 @@ export default function App() {
             <SunriseFinale
               content={config.finale}
               creatorName={creator}
+              petalsEnabled={config.effects.petals}
               onReplay={handleReplay}
               onOpenEditor={() => setEditorOpen(true)}
             />

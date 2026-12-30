@@ -1,13 +1,19 @@
 import { motion } from 'framer-motion';
 import { Countdown } from './Countdown';
+import { RoseRain } from './RoseRain';
 import type { SiteConfig } from '../config/siteConfig';
 
 interface HeroGardenProps {
   content: SiteConfig['hero'];
   countdownTargetIso: string;
+  petalsEnabled: boolean;
 }
 
-export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
+export function HeroGarden({
+  content,
+  countdownTargetIso,
+  petalsEnabled,
+}: HeroGardenProps) {
   return (
     <section
       id="hero"
@@ -17,6 +23,9 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
           'radial-gradient(circle at 22% 28%, rgba(143,36,68,0.52) 0%, transparent 46%), radial-gradient(circle at 78% 24%, rgba(216,183,121,0.18) 0%, transparent 38%), linear-gradient(180deg, #270713 0%, #3E0D20 48%, #2B0815 100%)',
       }}
     >
+      {/* Scoped rain of roses in the Hero night garden */}
+      <RoseRain enabled={petalsEnabled} density="lush" />
+
       {/* Glowing nocturnal garden bokeh */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute top-[16%] left-[14%] w-56 h-56 rounded-full bg-champagne-400/12 blur-[70px]" />

@@ -1,11 +1,13 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { RotateCcw, SlidersHorizontal } from 'lucide-react';
+import { RoseRain } from './RoseRain';
 import type { SiteConfig } from '../config/siteConfig';
 
 interface SunriseFinaleProps {
   content: SiteConfig['finale'];
   creatorName: string;
+  petalsEnabled: boolean;
   onReplay: () => void;
   onOpenEditor: () => void;
 }
@@ -13,6 +15,7 @@ interface SunriseFinaleProps {
 export function SunriseFinale({
   content,
   creatorName,
+  petalsEnabled,
   onReplay,
   onOpenEditor,
 }: SunriseFinaleProps) {
@@ -46,6 +49,9 @@ export function SunriseFinale({
           }}
         />
       </motion.div>
+
+      {/* Scoped rain of roses across the sunrise finale */}
+      <RoseRain enabled={petalsEnabled} density="gentle" />
 
       {/* Dead-center rising golden sun (flex wrapper avoids transform conflict) */}
       <div
