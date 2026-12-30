@@ -73,7 +73,7 @@ export function OpeningRose({ content, onDiscover }: OpeningRoseProps) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.05, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
-            className="font-script text-3xl sm:text-4xl text-blush-200/95 leading-snug"
+            className="font-serif italic text-xl sm:text-2xl text-blush-200/90 leading-snug"
           >
             {content.lineTwo}
           </motion.p>

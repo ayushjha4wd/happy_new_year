@@ -68,9 +68,16 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.05, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif font-medium text-5xl sm:text-7xl md:text-[5.2rem] leading-[1.04] gold-shimmer text-balance"
+          className="font-serif font-medium text-5xl sm:text-7xl md:text-[5.2rem] leading-[1.04] text-balance"
         >
-          {content.heading}
+          <span className="gold-shimmer">
+            {content.heading.replace(/\s*❤️\s*$/, '')}
+          </span>
+          {content.heading.includes('❤️') && (
+            <span className="inline-block ml-3 text-crimson-400 align-middle text-[0.72em]">
+              ❤️
+            </span>
+          )}
         </motion.h2>
 
         <motion.p
@@ -78,7 +85,7 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.0, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="font-script text-3xl sm:text-5xl text-blush-200 max-w-3xl leading-snug text-pretty"
+          className="font-serif italic text-2xl sm:text-3xl md:text-[2.1rem] text-blush-200 max-w-3xl leading-snug text-pretty"
         >
           {content.secondaryHeading}
         </motion.p>
