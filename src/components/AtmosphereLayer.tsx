@@ -29,17 +29,17 @@ export function AtmosphereLayer({
   const particlesRef = useRef<GoldParticle[]>([]);
 
   const petals = useMemo(() => {
-    return Array.from({ length: 14 }, (_, i) => {
-      const fills = ['#8F2444', '#A63053', '#5C142D', '#C97B8E', '#D69AA9'];
+    return Array.from({ length: 7 }, (_, i) => {
+      const fills = ['#8F2444', '#A63053', '#5C142D', '#C97B8E'];
       return {
         id: i,
-        left: `${(i * 7.3 + (i % 3) * 1.9) % 98}%`,
-        size: 13 + (i % 4) * 4,
-        duration: `${13 + (i % 5) * 3.1}s`,
-        delay: `${(i * 1.4) % 12}s`,
-        driftX: `${(i % 2 === 0 ? 1 : -1) * (45 + (i % 4) * 28)}px`,
+        left: `${(i * 14.5 + 4) % 94}%`,
+        size: 11 + (i % 3) * 3,
+        duration: `${18 + (i % 4) * 3.5}s`,
+        delay: `${(i * 2.2) % 14}s`,
+        driftX: `${(i % 2 === 0 ? 1 : -1) * (32 + (i % 3) * 20)}px`,
         fill: fills[i % fills.length],
-        opacity: 0.42 + (i % 3) * 0.14,
+        opacity: 0.34 + (i % 2) * 0.12,
       };
     });
   }, []);
@@ -93,16 +93,16 @@ export function AtmosphereLayer({
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(68, Math.max(28, Math.floor((width * height) / 22000)));
+      const count = Math.min(30, Math.max(14, Math.floor((width * height) / 48000)));
       const base: GoldParticle[] = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.24,
-        vy: -(0.14 + Math.random() * 0.3),
-        r: 0.75 + Math.random() * 1.9,
-        alpha: 0.2 + Math.random() * 0.5,
+        vx: (Math.random() - 0.5) * 0.16,
+        vy: -(0.1 + Math.random() * 0.2),
+        r: 0.7 + Math.random() * 1.4,
+        alpha: 0.16 + Math.random() * 0.35,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.014 + Math.random() * 0.025,
+        speed: 0.012 + Math.random() * 0.02,
       }));
       particlesRef.current = base;
     };

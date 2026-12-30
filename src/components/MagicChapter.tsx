@@ -35,34 +35,26 @@ export function MagicChapter({ content }: MagicChapterProps) {
           </p>
         </div>
 
-        {/* 5 visually distinct interactive keepsake emblems */}
-        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10">
-          {content.items.map((item, idx) => {
+        {/* 5 visually distinct interactive keepsake emblems (serene, no idle bobbing) */}
+        <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-9">
+          {content.items.map((item) => {
             const active = item.id === selectedId;
             return (
               <motion.button
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                whileHover={{ y: -8, scale: 1.08 }}
-                whileTap={{ scale: 0.94 }}
-                animate={{
-                  y: active ? -6 : [0, idx % 2 === 0 ? -5 : 5, 0],
-                }}
-                transition={{
-                  duration: 3.8 + idx * 0.4,
-                  repeat: active ? 0 : Infinity,
-                  ease: 'easeInOut',
-                }}
+                whileHover={{ y: -5, scale: 1.05 }}
+                whileTap={{ scale: 0.96 }}
                 aria-label={item.label}
                 aria-pressed={active}
                 className="group flex flex-col items-center gap-3 focus-visible:outline-none"
               >
                 <span
-                  className={`w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center border transition-all duration-500 ${
+                  className={`w-20 h-20 sm:w-24 sm:h-24 rounded-full flex items-center justify-center border transition-all duration-300 ${
                     active
-                      ? 'bg-wine-900 border-champagne-400 shadow-[0_20px_50px_rgba(92,20,45,0.42)]'
-                      : 'bg-wine-900/88 border-wine-900/20 shadow-[0_14px_34px_rgba(92,20,45,0.24)] group-hover:border-champagne-400'
+                      ? 'bg-wine-900 border-champagne-400 shadow-[0_14px_36px_rgba(92,20,45,0.38)] scale-105'
+                      : 'bg-wine-900/90 border-wine-900/20 shadow-[0_10px_24px_rgba(92,20,45,0.2)] group-hover:border-champagne-400'
                   }`}
                 >
                   <MagicObjectGlyph kind={item.kind} active={active} />

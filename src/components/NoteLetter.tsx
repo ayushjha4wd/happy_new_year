@@ -94,8 +94,8 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.25 }}
                   transition={{
-                    duration: 0.85,
-                    delay: 0.18 + idx * 0.28,
+                    duration: 0.6,
+                    delay: 0.1 + idx * 0.14,
                     ease: [0.22, 1, 0.36, 1],
                   }}
                   className="font-hand text-[1.45rem] sm:text-[1.72rem] leading-[1.55] text-wine-900/90"
@@ -110,8 +110,8 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
               whileInView={{ opacity: 1 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{
-                duration: 0.9,
-                delay: 0.25 + content.paragraphs.length * 0.28,
+                duration: 0.7,
+                delay: 0.15 + content.paragraphs.length * 0.14,
               }}
               className="pt-6 border-t border-wine-900/10 flex flex-col gap-1.5"
             >

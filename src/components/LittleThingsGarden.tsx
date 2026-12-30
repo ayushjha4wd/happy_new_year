@@ -20,7 +20,8 @@ export function LittleThingsGarden({ content }: LittleThingsGardenProps) {
     content.items[0]?.id ? [content.items[0].id] : []
   );
 
-  const active = content.items.find((i) => i.id === activeId) ?? content.items[0] ?? null;
+  const active =
+    content.items.find((i) => i.id === activeId) ?? content.items[0] ?? null;
 
   const selectFloral = (id: string) => {
     setActiveId(id);
@@ -30,97 +31,63 @@ export function LittleThingsGarden({ content }: LittleThingsGardenProps) {
   return (
     <section
       id="little-things"
-      className="relative min-h-screen flex flex-col justify-center px-6 sm:px-10 md:px-16 py-28 overflow-hidden"
+      className="relative min-h-[82vh] flex flex-col justify-center px-6 sm:px-10 md:px-16 py-24 overflow-hidden"
       style={{
         background:
-          'radial-gradient(circle at 50% 48%, rgba(92,20,45,0.85) 0%, #2B0815 62%, #1C050D 100%)',
+          'radial-gradient(circle at 50% 45%, rgba(92,20,45,0.78) 0%, #2B0815 65%, #1E050E 100%)',
       }}
     >
-      <div className="relative z-10 max-w-6xl mx-auto w-full flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-4 mb-5">
-              <span className="h-px w-10 bg-champagne-400/50" />
-              <p className="text-[11px] uppercase tracking-[0.28em] text-champagne-300/85">
-                {content.eyebrow}
-              </p>
-            </div>
-            <h2 className="font-serif text-4xl sm:text-5xl md:text-6xl font-normal text-warmIvory-50 leading-tight">
-              {content.heading}
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-blush-200/72 max-w-lg">
-              {content.hint}
-            </p>
+      <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-12">
+        <div className="flex flex-col items-center gap-4">
+          <div className="inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] text-champagne-300/85">
+            <span className="h-px w-8 bg-champagne-400/45" />
+            <span>{content.eyebrow}</span>
+            <span className="h-px w-8 bg-champagne-400/45" />
           </div>
-
-          <span className="text-[11px] uppercase tracking-[0.24em] text-champagne-300/80 tabular-nums shrink-0">
-            {seen.length} / {content.items.length} blossoms opened
-          </span>
+          <h2 className="font-serif text-4xl sm:text-5xl font-normal text-warmIvory-50 leading-tight">
+            {content.heading}
+          </h2>
+          <p className="text-sm text-blush-200/72 max-w-md">{content.hint}</p>
         </div>
 
-        {/* Desktop organic floating garden field (zero rectangular cards) */}
-        <div className="relative hidden md:block w-full h-[350px] rounded-full border border-champagne-400/15 bg-wine-900/25">
-          {/* Fine golden garden threads */}
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 100 100"
-            preserveAspectRatio="none"
-            className="absolute inset-0 w-full h-full pointer-events-none opacity-20"
-          >
-            {content.items.map((item, idx) => {
-              const next = content.items[(idx + 1) % content.items.length];
-              return (
-                <line
-                  key={`${item.id}-${next.id}`}
-                  x1={item.x}
-                  y1={item.y}
-                  x2={next.x}
-                  y2={next.y}
-                  stroke="#D8B779"
-                  strokeWidth="0.18"
-                  strokeDasharray="1 1.8"
-                />
-              );
-            })}
-          </svg>
-
-          {content.items.map((item, idx) => {
+        {/* Clean, airy horizontal row of blossoms (no scattered clutter) */}
+        <div className="relative w-full flex flex-wrap items-center justify-center gap-6 sm:gap-10">
+          {content.items.map((item) => {
             const color = TINT_COLOR[item.tint];
             const isActive = item.id === activeId;
+            const isSeen = seen.includes(item.id);
             return (
               <motion.button
                 key={item.id}
                 type="button"
                 onClick={() => selectFloral(item.id)}
-                style={{ left: `${item.x}%`, top: `${item.y}%` }}
-                animate={{ y: [0, idx % 2 === 0 ? -8 : 8, 0] }}
-                transition={{
-                  duration: 5.5 + idx * 0.8,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                whileHover={{ scale: 1.12 }}
+                whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.96 }}
                 aria-label={`Touch blossom: ${item.label}`}
                 aria-pressed={isActive}
-                className="group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-2.5 focus-visible:outline-none"
+                className="group flex flex-col items-center gap-3 focus-visible:outline-none"
               >
                 <span
-                  className={`w-24 h-24 rounded-full border backdrop-blur-sm flex items-center justify-center transition-all duration-500 ${
+                  className={`w-20 h-20 sm:w-22 sm:h-22 rounded-full border flex items-center justify-center transition-all duration-300 ${
                     isActive
-                      ? 'border-champagne-300/70 bg-wine-800/70 shadow-[0_0_46px_rgba(216,183,121,0.38)]'
-                      : 'border-blush-200/20 bg-wine-950/55 hover:border-champagne-400/50'
+                      ? 'border-champagne-300 bg-wine-800/80 shadow-[0_0_32px_rgba(216,183,121,0.3)] scale-105'
+                      : 'border-blush-200/20 bg-wine-950/50 hover:border-champagne-400/50'
                   }`}
                 >
                   <FloralEmblem kind={item.kind} color={color} />
                 </span>
                 <span
-                  className={`text-[11px] uppercase tracking-[0.22em] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] transition-colors ${
                     isActive
                       ? 'text-champagne-200'
-                      : 'text-warmIvory-100/55 group-hover:text-blush-200'
+                      : isSeen
+                        ? 'text-warmIvory-100/75'
+                        : 'text-warmIvory-100/50 group-hover:text-blush-200'
                   }`}
                 >
+                  {isActive && (
+                    <span className="w-1 h-1 rounded-full bg-champagne-300" />
+                  )}
                   {item.label}
                 </span>
               </motion.button>
@@ -128,57 +95,23 @@ export function LittleThingsGarden({ content }: LittleThingsGardenProps) {
           })}
         </div>
 
-        {/* Mobile organic cluster */}
-        <div className="flex md:hidden flex-wrap justify-center gap-5 py-2">
-          {content.items.map((item) => {
-            const color = TINT_COLOR[item.tint];
-            const isActive = item.id === activeId;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => selectFloral(item.id)}
-                aria-pressed={isActive}
-                className="flex flex-col items-center gap-2"
-              >
-                <span
-                  className={`w-20 h-20 rounded-full border flex items-center justify-center transition-all ${
-                    isActive
-                      ? 'border-champagne-300/70 bg-wine-800/75 shadow-[0_0_32px_rgba(216,183,121,0.35)]'
-                      : 'border-blush-200/20 bg-wine-950/55'
-                  }`}
-                >
-                  <FloralEmblem kind={item.kind} color={color} />
-                </span>
-                <span
-                  className={`text-[10px] uppercase tracking-[0.2em] ${
-                    isActive ? 'text-champagne-200' : 'text-warmIvory-100/60'
-                  }`}
-                >
-                  {item.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Editorial floral whisper reveal */}
-        <div className="min-h-[116px] flex items-center justify-center">
+        {/* Quiet reveal space */}
+        <div className="min-h-[120px] w-full max-w-2xl flex flex-col items-center justify-center gap-4 border-y border-champagne-400/22 py-7 px-4">
           <AnimatePresence mode="wait">
             {active && (
               <motion.div
                 key={active.id}
-                initial={{ opacity: 0, y: 14, filter: 'blur(3px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -10, filter: 'blur(3px)' }}
-                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                className="max-w-2xl text-center px-6 py-5 border-y border-champagne-400/28"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="flex flex-col items-center gap-2.5"
               >
-                <p className="text-[10px] uppercase tracking-[0.3em] text-dustyRose-300 mb-3">
-                  {active.label}
-                </p>
-                <p className="font-serif italic text-2xl sm:text-4xl text-warmIvory-50 leading-snug">
+                <p className="font-serif italic text-2xl sm:text-3xl md:text-[2.15rem] text-warmIvory-50 leading-snug">
                   “{active.thought}”
+                </p>
+                <p className="text-[10px] uppercase tracking-[0.26em] text-dustyRose-300/85 tabular-nums">
+                  {active.label} · {seen.length} / {content.items.length}
                 </p>
               </motion.div>
             )}
