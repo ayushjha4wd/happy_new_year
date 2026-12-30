@@ -46,10 +46,6 @@ export interface SiteConfig {
     customCursor: boolean;
     shootingStars: boolean;
   };
-  music: {
-    enabled: boolean;
-    ambientVolume: number;
-  };
   countdownTargetIso: string;
   chapters: ChapterVisibility;
   opening: {
@@ -120,10 +116,6 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     enabled: true,
     customCursor: true,
     shootingStars: true,
-  },
-  music: {
-    enabled: true,
-    ambientVolume: 0.45,
   },
   countdownTargetIso: '2027-01-01T00:00:00',
   chapters: {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, Music2, SlidersHorizontal, VolumeX, X } from 'lucide-react';
+import { Menu, SlidersHorizontal, X } from 'lucide-react';
 
 export interface NavChapter {
   id: string;
@@ -11,8 +11,6 @@ interface NavigationBarProps {
   chapters: NavChapter[];
   activeId: string;
   yearLabel: string;
-  musicPlaying: boolean;
-  onOpenAudio: () => void;
   onOpenCustomize: () => void;
 }
 
@@ -20,8 +18,6 @@ export function NavigationBar({
   chapters,
   activeId,
   yearLabel,
-  musicPlaying,
-  onOpenAudio,
   onOpenCustomize,
 }: NavigationBarProps) {
   const [scrolled, setScrolled] = useState(false);
@@ -80,26 +76,6 @@ export function NavigationBar({
           </button>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenAudio}
-              aria-label="Open sound and music controls"
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs tracking-wide transition-colors border ${
-                isLightSection
-                  ? 'border-midnight-900/15 hover:bg-midnight-900/5 text-midnight-900'
-                  : 'border-champagne-400/25 hover:bg-champagne-400/10 text-champagne-200'
-              }`}
-            >
-              {musicPlaying ? (
-                <Music2 className="w-3.5 h-3.5" />
-              ) : (
-                <VolumeX className="w-3.5 h-3.5 opacity-80" />
-              )}
-              <span className="hidden sm:inline">
-                {musicPlaying ? 'Sound On' : 'Sound'}
-              </span>
-            </button>
-
             <button
               type="button"
               onClick={onOpenCustomize}

@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { useSiteConfig } from './hooks/useSiteConfig';
-import { AmbientAudioEngine } from './utils/ambientAudio';
 import { StarfieldCanvas } from './components/StarfieldCanvas';
 import { CustomCursor } from './components/CustomCursor';
 import { NavigationBar, type NavChapter } from './components/NavigationBar';
@@ -12,28 +11,14 @@ import { IntentionsChapter } from './components/IntentionsChapter';
 import { PossibilitiesChapter } from './components/PossibilitiesChapter';
 import { NoteChapter } from './components/NoteChapter';
 import { BeginningChapter } from './components/BeginningChapter';
-import { AudioDrawer } from './components/AudioDrawer';
 import { CustomizeDrawer } from './components/CustomizeDrawer';
 
 export default function App() {
   const { config, updateConfig, resetConfig } = useSiteConfig();
   const [activeId, setActiveId] = useState('opening');
-  const [audioOpen, setAudioOpen] = useState(false);
   const [customizeOpen, setCustomizeOpen] = useState(false);
-  const [ambientPlaying, setAmbientPlaying] = useState(false);
   const [shootSignal, setShootSignal] = useState(0);
   const [shootOrigin, setShootOrigin] = useState<{ x: number; y: number } | null>(null);
-
-  const audioRef = useRef<AmbientAudioEngine | null>(null);
-
-  useEffect(() => {
-    const engine = new AmbientAudioEngine();
-    audioRef.current = engine;
-    return () => {
-      engine.destroy();
-      audioRef.current = null;
-    };
-  }, []);
 
   const navChapters = useMemo<NavChapter[]>(() => {
     const list: NavChapter[] = [{ id: 'opening', label: 'Opening' }];
@@ -72,26 +57,6 @@ export default function App() {
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [navChapters]);
-
-  const handleToggleAmbient = () => {
-    const engine = audioRef.current;
-    if (!engine) return;
-    if (engine.isPlaying()) {
-      engine.stop();
-      setAmbientPlaying(false);
-    } else {
-      engine.start(config.music.ambientVolume);
-      setAmbientPlaying(true);
-    }
-  };
-
-  const handleVolumeChange = (val: number) => {
-    updateConfig((prev) => ({
-      ...prev,
-      music: { ...prev.music, ambientVolume: val },
-    }));
-    audioRef.current?.setVolume(val);
-  };
 
   const handleBegin = () => {
     setShootOrigin({
@@ -138,8 +103,6 @@ export default function App() {
           chapters={navChapters}
           activeId={activeId}
           yearLabel={config.yearLabel}
-          musicPlaying={ambientPlaying}
-          onOpenAudio={() => setAudioOpen((o) => !o)}
           onOpenCustomize={() => setCustomizeOpen(true)}
         />
 
@@ -179,15 +142,6 @@ export default function App() {
             />
           )}
         </main>
-
-        <AudioDrawer
-          open={audioOpen}
-          ambientPlaying={ambientPlaying}
-          ambientVolume={config.music.ambientVolume}
-          onToggleAmbient={handleToggleAmbient}
-          onVolumeChange={handleVolumeChange}
-          onClose={() => setAudioOpen(false)}
-        />
 
         <CustomizeDrawer
           open={customizeOpen}

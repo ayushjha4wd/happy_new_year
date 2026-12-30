@@ -21,7 +21,6 @@ function loadStoredConfig(): SiteConfig {
       ...parsed,
       palette: { ...base.palette, ...parsed.palette },
       animations: { ...base.animations, ...parsed.animations },
-      music: { ...base.music, ...parsed.music },
       chapters: { ...base.chapters, ...parsed.chapters },
       opening: { ...base.opening, ...parsed.opening },
       thought: { ...base.thought, ...parsed.thought },
