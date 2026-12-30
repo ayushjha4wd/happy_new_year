@@ -1,0 +1,10 @@
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
+
+# Unused original Stitch reference files (keep site minimal & private)
+DESIGN.md
+components/
+screens/
+images/
