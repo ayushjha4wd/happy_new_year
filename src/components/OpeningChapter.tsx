@@ -1,15 +1,18 @@
 import { motion } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
+import { Countdown } from './Countdown';
 import type { SiteConfig } from '../config/siteConfig';
 
 interface OpeningChapterProps {
   opening: SiteConfig['opening'];
+  countdownTargetIso: string;
   themeTagline: string;
   onBegin: () => void;
 }
 
 export function OpeningChapter({
   opening,
+  countdownTargetIso,
   themeTagline,
   onBegin,
 }: OpeningChapterProps) {
@@ -61,10 +64,19 @@ export function OpeningChapter({
         </motion.p>
 
         <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1.0, delay: 2.1, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12"
+        >
+          <Countdown targetIso={countdownTargetIso} />
+        </motion.div>
+
+        <motion.div
           initial={{ opacity: 0, scale: 0.96 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.9, delay: 2.55, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-14 flex flex-col items-center gap-6"
+          className="mt-10 flex flex-col items-center gap-6"
         >
           <button
             type="button"

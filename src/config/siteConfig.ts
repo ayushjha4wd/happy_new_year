@@ -49,12 +49,8 @@ export interface SiteConfig {
   music: {
     enabled: boolean;
     ambientVolume: number;
-    spotifyEmbedUrl: string;
-    spotifyUrl: string;
-    spotifyTitle: string;
-    spotifyArtist: string;
-    youtubeWatchUrl: string;
   };
+  countdownTargetIso: string;
   chapters: ChapterVisibility;
   opening: {
     lineOne: string;
@@ -128,13 +124,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   music: {
     enabled: true,
     ambientVolume: 0.45,
-    spotifyEmbedUrl:
-      'https://open.spotify.com/embed/track/56zZ48jdyY2oDXHVnwg5Di?utm_source=generator&theme=0',
-    spotifyUrl: 'https://open.spotify.com/track/56zZ48jdyY2oDXHVnwg5Di',
-    spotifyTitle: 'Tum Hi Ho',
-    spotifyArtist: 'Arijit Singh · Aashiqui 2',
-    youtubeWatchUrl: 'https://www.youtube.com/watch?v=IJq0yyWug1k',
   },
+  countdownTargetIso: '2027-01-01T00:00:00',
   chapters: {
     thought: true,
     littleThings: true,

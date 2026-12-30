@@ -93,11 +93,6 @@ export default function App() {
     audioRef.current?.setVolume(val);
   };
 
-  const handlePauseAmbientForSpotify = () => {
-    audioRef.current?.stop();
-    setAmbientPlaying(false);
-  };
-
   const handleBegin = () => {
     setShootOrigin({
       x: window.innerWidth * 0.25,
@@ -151,6 +146,7 @@ export default function App() {
         <main className="relative z-10">
           <OpeningChapter
             opening={config.opening}
+            countdownTargetIso={config.countdownTargetIso}
             themeTagline={config.themeTagline}
             onBegin={handleBegin}
           />
@@ -186,12 +182,10 @@ export default function App() {
 
         <AudioDrawer
           open={audioOpen}
-          musicConfig={config.music}
           ambientPlaying={ambientPlaying}
           ambientVolume={config.music.ambientVolume}
           onToggleAmbient={handleToggleAmbient}
           onVolumeChange={handleVolumeChange}
-          onPauseAmbientForSpotify={handlePauseAmbientForSpotify}
           onClose={() => setAudioOpen(false)}
         />
 
