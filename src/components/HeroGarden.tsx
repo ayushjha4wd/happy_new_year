@@ -78,7 +78,7 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.0, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="font-serif italic text-2xl sm:text-3xl md:text-[2.1rem] text-blush-200 max-w-3xl leading-snug text-pretty"
+          className="font-script text-3xl sm:text-5xl text-blush-200 max-w-3xl leading-snug text-pretty"
         >
           {content.secondaryHeading}
         </motion.p>
@@ -108,7 +108,7 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.9, delay: 0.55 }}
-          className="font-hand text-2xl sm:text-3xl text-champagne-200/90 mt-2"
+          className="font-script text-3xl sm:text-4xl text-champagne-200/95 mt-1"
         >
           {content.creatorCredit}
         </motion.p>

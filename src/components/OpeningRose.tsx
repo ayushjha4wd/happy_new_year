@@ -41,7 +41,7 @@ export function OpeningRose({ content, onDiscover }: OpeningRoseProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1.0, delay: 0.15 }}
-          className="text-[11px] uppercase tracking-[0.32em] text-champagne-300/80"
+          className="font-script text-3xl sm:text-4xl text-champagne-200/95 tracking-wide"
         >
           {content.invitation}
         </motion.p>
@@ -73,7 +73,7 @@ export function OpeningRose({ content, onDiscover }: OpeningRoseProps) {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1.05, delay: 1.45, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif italic text-xl sm:text-2xl text-blush-200/90"
+            className="font-script text-3xl sm:text-4xl text-blush-200/95 leading-snug"
           >
             {content.lineTwo}
           </motion.p>

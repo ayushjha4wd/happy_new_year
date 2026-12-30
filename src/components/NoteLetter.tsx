@@ -71,7 +71,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
           />
 
           <div key={replayKey} className="relative z-10 flex flex-col gap-4 sm:gap-5">
-            <h2 className="font-serif italic text-3xl sm:text-4xl text-crimson-600 border-b border-wine-900/10 pb-4">
+            <h2 className="font-script text-4xl sm:text-5xl text-crimson-600 border-b border-wine-900/10 pb-3">
               {content.heading}
             </h2>
 
@@ -121,7 +121,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
               <p className="font-hand text-2xl sm:text-3xl text-wine-900/85 mt-2">
                 {content.signoff}
               </p>
-              <p className="font-hand text-3xl sm:text-4xl text-crimson-600">
+              <p className="font-script text-5xl sm:text-6xl text-crimson-600 leading-none">
                 {creatorName} ❤️
               </p>
             </motion.div>

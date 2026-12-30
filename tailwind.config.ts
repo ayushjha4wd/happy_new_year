@@ -41,10 +41,10 @@ const config: Config = {
         },
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-        script: ['"Pinyon Script"', '"Dancing Script"', 'cursive'],
-        hand: ['"Dancing Script"', 'cursive'],
+        serif: ['"Playfair Display"', '"Cormorant Garamond"', 'Georgia', 'serif'],
+        sans: ['"Montserrat"', 'system-ui', 'sans-serif'],
+        script: ['"Great Vibes"', '"Dancing Script"', 'cursive'],
+        hand: ['"Dancing Script"', '"Great Vibes"', 'cursive'],
       },
       letterSpacing: {
         cinematic: '0.24em',

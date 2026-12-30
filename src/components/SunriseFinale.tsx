@@ -123,15 +123,15 @@ export function SunriseFinale({
           <h2 className="font-serif font-medium text-4xl sm:text-6xl tracking-[0.06em] text-warmIvory-50 drop-shadow-[0_4px_26px_rgba(33,6,16,0.5)]">
             {content.headline}
           </h2>
-          <p className="font-serif italic text-2xl sm:text-3xl text-champagne-200 drop-shadow-[0_2px_16px_rgba(33,6,16,0.55)]">
+          <p className="font-script text-4xl sm:text-5xl text-champagne-200 drop-shadow-[0_2px_16px_rgba(33,6,16,0.55)]">
             {content.finalMessage}
           </p>
-          <div className="mt-4 flex flex-col items-center gap-1">
+          <div className="mt-3 flex flex-col items-center gap-1">
             <p className="font-hand text-2xl sm:text-3xl text-warmIvory-50/90">
               {content.signoffLine}
             </p>
-            <p className="font-serif text-3xl sm:text-4xl tracking-[0.26em] text-champagne-200 drop-shadow-[0_3px_18px_rgba(33,6,16,0.6)]">
-              {creatorName.toUpperCase()} ❤️
+            <p className="font-script text-5xl sm:text-6xl text-champagne-200 drop-shadow-[0_3px_18px_rgba(33,6,16,0.6)]">
+              {creatorName} ❤️
             </p>
           </div>
         </motion.div>
