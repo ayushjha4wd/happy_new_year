@@ -14,7 +14,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
   return (
     <section
       id="note"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 py-28 overflow-hidden"
+      className="relative flex flex-col items-center justify-center px-6 sm:px-10 py-16 sm:py-20 overflow-hidden"
       style={{
         background:
           'radial-gradient(circle at 20% 30%, rgba(216,183,121,0.16) 0%, transparent 45%), radial-gradient(circle at 82% 72%, rgba(143,36,68,0.45) 0%, transparent 50%), #280713',
@@ -40,7 +40,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
       />
 
       <div className="relative z-10 max-w-3xl w-full flex flex-col items-center">
-        <div className="flex items-center gap-4 mb-10">
+        <div className="flex items-center gap-4 mb-6 sm:mb-8">
           <span className="h-px w-8 bg-champagne-400/50" />
           <p className="text-[11px] uppercase tracking-[0.28em] text-champagne-300/85">
             {content.eyebrow}
@@ -49,7 +49,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
         </div>
 
         {/* Luxury warm ivory handwritten letter */}
-        <article className="relative w-full letter-paper text-wine-900 rounded-sm px-7 sm:px-14 py-12 sm:py-16 shadow-[0_34px_90px_rgba(0,0,0,0.58)] border border-champagne-400/45 -rotate-[0.4deg]">
+        <article className="relative w-full letter-paper text-wine-900 rounded-sm px-6 sm:px-12 py-9 sm:py-12 shadow-[0_34px_90px_rgba(0,0,0,0.58)] border border-champagne-400/45 -rotate-[0.4deg]">
           {/* Crimson wax seal badge */}
           <div
             aria-hidden="true"
@@ -70,7 +70,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
             className="pointer-events-none absolute inset-3 sm:inset-5 border border-wine-900/10"
           />
 
-          <div key={replayKey} className="relative z-10 flex flex-col gap-6">
+          <div key={replayKey} className="relative z-10 flex flex-col gap-4 sm:gap-5">
             <h2 className="font-serif italic text-3xl sm:text-4xl text-crimson-600 border-b border-wine-900/10 pb-4">
               {content.heading}
             </h2>
@@ -86,7 +86,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
             </motion.p>
 
             {/* Progressive letter-writing feel */}
-            <div className="flex flex-col gap-5 max-w-prose">
+            <div className="flex flex-col gap-3.5 max-w-prose">
               {content.paragraphs.map((para, idx) => (
                 <motion.p
                   key={`${replayKey}-${idx}`}
@@ -131,7 +131,7 @@ export function NoteLetter({ content, creatorName }: NoteLetterProps) {
         <button
           type="button"
           onClick={() => setReplayKey((k) => k + 1)}
-          className="mt-8 inline-flex items-center gap-2 rounded-full border border-champagne-400/25 bg-wine-900/45 px-5 py-2 text-[11px] uppercase tracking-[0.22em] text-champagne-200/80 hover:border-champagne-300/60 hover:text-champagne-200 transition-colors"
+          className="mt-6 inline-flex items-center gap-2 rounded-full border border-champagne-400/25 bg-wine-900/45 px-5 py-2 text-[11px] uppercase tracking-[0.22em] text-champagne-200/80 hover:border-champagne-300/60 hover:text-champagne-200 transition-colors"
         >
           <RotateCcw className="w-3.5 h-3.5" />
           <span>Replay writing</span>

@@ -9,7 +9,7 @@ export function ThoughtChapter({ content }: ThoughtChapterProps) {
   return (
     <section
       id="thought"
-      className="relative min-h-screen flex items-center px-6 sm:px-10 md:px-16 py-28 overflow-hidden text-wine-900"
+      className="relative flex items-center px-6 sm:px-10 md:px-16 py-20 sm:py-24 overflow-hidden text-wine-900"
       style={{
         background:
           'linear-gradient(170deg, #FFF5ED 0%, #F8EAE2 52%, #ECCFD5 100%)',
@@ -37,7 +37,7 @@ export function ThoughtChapter({ content }: ThoughtChapterProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.85 }}
-          className="flex items-center gap-4 mb-12 md:mb-16"
+          className="flex items-center gap-4 mb-8 md:mb-10"
         >
           <span className="h-px w-10 bg-crimson-600/45" />
           <p className="text-[11px] uppercase tracking-[0.28em] text-crimson-600">
@@ -45,7 +45,7 @@ export function ThoughtChapter({ content }: ThoughtChapterProps) {
           </p>
         </motion.div>
 
-        <div className="space-y-8 md:space-y-10">
+        <div className="space-y-4 md:space-y-5">
           {content.lines.map((line, idx) => (
             <motion.p
               key={`${idx}-${line.slice(0, 10)}`}

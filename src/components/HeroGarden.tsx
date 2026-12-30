@@ -11,7 +11,7 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 sm:px-10 py-28 text-center overflow-hidden"
+      className="relative min-h-[82vh] flex flex-col items-center justify-center px-6 sm:px-10 py-20 sm:py-24 text-center overflow-hidden"
       style={{
         background:
           'radial-gradient(circle at 22% 28%, rgba(143,36,68,0.52) 0%, transparent 46%), radial-gradient(circle at 78% 24%, rgba(216,183,121,0.18) 0%, transparent 38%), linear-gradient(180deg, #270713 0%, #3E0D20 48%, #2B0815 100%)',
@@ -50,7 +50,7 @@ export function HeroGarden({ content, countdownTargetIso }: HeroGardenProps) {
         </g>
       </svg>
 
-      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-8">
+      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center gap-5 sm:gap-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

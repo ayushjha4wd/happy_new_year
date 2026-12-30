@@ -30,7 +30,7 @@ export function SunriseFinale({
     <section
       ref={ref}
       id="finale"
-      className="relative min-h-[125vh] flex flex-col items-center justify-center px-6 sm:px-10 py-32 text-center overflow-hidden bg-wine-950"
+      className="relative min-h-[88vh] flex flex-col items-center justify-center px-6 sm:px-10 py-20 sm:py-24 text-center overflow-hidden bg-wine-950"
     >
       {/* Rose garden sky melting into warm golden sunrise */}
       <motion.div
@@ -83,7 +83,7 @@ export function SunriseFinale({
         />
       </svg>
 
-      <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-10 pb-20">
+      <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center gap-6 sm:gap-7 pb-10">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -94,7 +94,7 @@ export function SunriseFinale({
           {content.intro}
         </motion.p>
 
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-2.5">
           {content.lines.map((line, idx) => (
             <motion.p
               key={`${idx}-${line.slice(0, 10)}`}
@@ -118,7 +118,7 @@ export function SunriseFinale({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.35 }}
           transition={{ duration: 1.05, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-          className="mt-6 pt-10 border-t border-warmIvory-50/28 w-full max-w-2xl flex flex-col items-center gap-4"
+          className="mt-3 pt-7 border-t border-warmIvory-50/28 w-full max-w-2xl flex flex-col items-center gap-3"
         >
           <h2 className="font-serif font-medium text-4xl sm:text-6xl tracking-[0.06em] text-warmIvory-50 drop-shadow-[0_4px_26px_rgba(33,6,16,0.5)]">
             {content.headline}
@@ -152,7 +152,7 @@ export function SunriseFinale({
           type="button"
           onClick={onOpenEditor}
           aria-label="Open creator personalization panel"
-          className="mt-10 inline-flex items-center gap-1.5 rounded-full border border-wine-900/20 bg-wine-950/35 backdrop-blur-sm px-4 py-1.5 text-[10px] uppercase tracking-[0.24em] text-warmIvory-50/80 hover:bg-wine-950/55 hover:text-champagne-200 transition-colors"
+          className="mt-6 inline-flex items-center gap-1.5 rounded-full border border-wine-900/20 bg-wine-950/35 backdrop-blur-sm px-4 py-1.5 text-[10px] uppercase tracking-[0.24em] text-warmIvory-50/80 hover:bg-wine-950/55 hover:text-champagne-200 transition-colors"
         >
           <SlidersHorizontal className="w-3 h-3" />
           <span>Personalize</span>

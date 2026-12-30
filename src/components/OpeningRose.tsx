@@ -20,7 +20,7 @@ export function OpeningRose({ content, onDiscover }: OpeningRoseProps) {
   return (
     <section
       id="opening"
-      className="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden"
+      className="relative min-h-[92vh] sm:min-h-screen flex flex-col items-center justify-center px-6 py-16 text-center overflow-hidden"
       style={{
         background:
           'radial-gradient(circle at 50% 34%, #5C142D 0%, #350B1B 46%, #1B040D 100%)',
@@ -36,7 +36,7 @@ export function OpeningRose({ content, onDiscover }: OpeningRoseProps) {
         }}
       />
 
-      <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-6">
+      <div className="relative z-10 max-w-2xl mx-auto flex flex-col items-center gap-4 sm:gap-5">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -83,7 +83,7 @@ export function OpeningRose({ content, onDiscover }: OpeningRoseProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 2.05 }}
-          className="pt-5"
+          className="pt-3"
         >
           <button
             type="button"

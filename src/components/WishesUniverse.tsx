@@ -19,13 +19,13 @@ export function WishesUniverse({ content }: WishesUniverseProps) {
   return (
     <section
       id="wishes"
-      className="relative min-h-[82vh] flex flex-col justify-center px-6 sm:px-10 md:px-16 py-24 overflow-hidden"
+      className="relative flex flex-col justify-center px-6 sm:px-10 md:px-16 py-16 sm:py-20 overflow-hidden"
       style={{
         background:
           'linear-gradient(180deg, #2D0917 0%, #441025 52%, #2B0816 100%)',
       }}
     >
-      <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-12">
+      <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-8 sm:gap-10">
         <div className="flex flex-col items-center gap-4">
           <div className="inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] text-champagne-300/85">
             <span className="h-px w-8 bg-champagne-400/45" />
@@ -64,7 +64,7 @@ export function WishesUniverse({ content }: WishesUniverseProps) {
         </div>
 
         {/* Single focused wish reveal with subtle Prev / Next controls */}
-        <div className="w-full max-w-2xl flex items-center justify-between gap-4 border-y border-champagne-400/22 py-8 px-2 sm:px-6">
+        <div className="w-full max-w-2xl flex items-center justify-between gap-4 border-y border-champagne-400/22 py-6 px-2 sm:px-6">
           <button
             type="button"
             onClick={prev}

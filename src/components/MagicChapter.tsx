@@ -14,13 +14,13 @@ export function MagicChapter({ content }: MagicChapterProps) {
   return (
     <section
       id="magic"
-      className="relative min-h-[92vh] flex flex-col items-center justify-center px-6 sm:px-10 py-28 overflow-hidden text-wine-900"
+      className="relative flex flex-col items-center justify-center px-6 sm:px-10 py-16 sm:py-20 overflow-hidden text-wine-900"
       style={{
         background:
           'linear-gradient(180deg, #F0C9D1 0%, #F7E1E4 48%, #FFF5ED 100%)',
       }}
     >
-      <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col items-center text-center gap-12">
+      <div className="relative z-10 max-w-5xl mx-auto w-full flex flex-col items-center text-center gap-8 sm:gap-10">
         <div className="flex flex-col items-center gap-4">
           <div className="inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] text-crimson-600">
             <span className="h-px w-8 bg-crimson-600/45" />
@@ -74,7 +74,7 @@ export function MagicChapter({ content }: MagicChapterProps) {
         </div>
 
         {/* Surprise message reveal */}
-        <div className="min-h-[140px] flex items-center justify-center w-full max-w-2xl">
+        <div className="min-h-[104px] flex items-center justify-center w-full max-w-2xl">
           <AnimatePresence mode="wait">
             {selected ? (
               <motion.div

@@ -31,13 +31,13 @@ export function LittleThingsGarden({ content }: LittleThingsGardenProps) {
   return (
     <section
       id="little-things"
-      className="relative min-h-[82vh] flex flex-col justify-center px-6 sm:px-10 md:px-16 py-24 overflow-hidden"
+      className="relative flex flex-col justify-center px-6 sm:px-10 md:px-16 py-16 sm:py-20 overflow-hidden"
       style={{
         background:
           'radial-gradient(circle at 50% 45%, rgba(92,20,45,0.78) 0%, #2B0815 65%, #1E050E 100%)',
       }}
     >
-      <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-12">
+      <div className="relative z-10 max-w-4xl mx-auto w-full flex flex-col items-center text-center gap-8 sm:gap-10">
         <div className="flex flex-col items-center gap-4">
           <div className="inline-flex items-center gap-4 text-[11px] uppercase tracking-[0.28em] text-champagne-300/85">
             <span className="h-px w-8 bg-champagne-400/45" />
@@ -96,7 +96,7 @@ export function LittleThingsGarden({ content }: LittleThingsGardenProps) {
         </div>
 
         {/* Quiet reveal space */}
-        <div className="min-h-[120px] w-full max-w-2xl flex flex-col items-center justify-center gap-4 border-y border-champagne-400/22 py-7 px-4">
+        <div className="min-h-[104px] w-full max-w-2xl flex flex-col items-center justify-center gap-3 border-y border-champagne-400/22 py-5 px-4">
           <AnimatePresence mode="wait">
             {active && (
               <motion.div
