@@ -8,8 +8,8 @@ dist/
 Thumbs.db
 *.log
 
-# Unused original Stitch reference files
-DESIGN.md
-components/
-screens/
-images/
+# Unused original Stitch reference files (root only)
+/DESIGN.md
+/components/
+/screens/
+/images/
