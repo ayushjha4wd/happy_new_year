@@ -1,9 +1,14 @@
+# Dependencies & build
+node_modules/
+dist/
+.vite/
+
 # OS & editor files
 .DS_Store
 Thumbs.db
 *.log
 
-# Unused original Stitch reference files (keep site minimal & private)
+# Unused original Stitch reference files
 DESIGN.md
 components/
 screens/

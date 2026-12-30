@@ -2,8 +2,8 @@ services:
   - type: web
     name: happy-new-year-2027
     runtime: static
-    buildCommand: ""
-    staticPublishPath: .
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
     headers:
       - path: /*
         name: X-Content-Type-Options
