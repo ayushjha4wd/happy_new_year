@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Menu, SlidersHorizontal, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 export interface NavChapter {
   id: string;
@@ -11,22 +11,20 @@ interface NavigationBarProps {
   chapters: NavChapter[];
   activeId: string;
   yearLabel: string;
-  onOpenCustomize: () => void;
 }
 
 export function NavigationBar({
   chapters,
   activeId,
   yearLabel,
-  onOpenCustomize,
 }: NavigationBarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isLightSection = activeId === 'intentions';
+  const isLight = activeId === 'thought' || activeId === 'magic';
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 48);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener('scroll', onScroll);
@@ -45,71 +43,54 @@ export function NavigationBar({
         }`}
       >
         <div
-          className={`max-w-6xl mx-auto flex items-center justify-between gap-4 rounded-full px-4 md:px-6 py-2.5 transition-all duration-500 border ${
-            isLightSection
-              ? 'bg-ivory-50/75 text-midnight-900 border-midnight-900/10 backdrop-blur-md shadow-sm'
+          className={`max-w-6xl mx-auto flex items-center justify-between gap-4 rounded-full px-5 py-2.5 border transition-all duration-500 ${
+            isLight
+              ? 'bg-warmIvory-50/75 text-wine-900 border-wine-900/12 backdrop-blur-md shadow-sm'
               : scrolled
-                ? 'bg-midnight-900/65 text-ivory-100 border-champagne-400/20 backdrop-blur-md shadow-lg shadow-black/20'
-                : 'bg-transparent text-ivory-100 border-transparent'
+                ? 'bg-wine-950/70 text-warmIvory-100 border-champagne-400/22 backdrop-blur-md shadow-lg shadow-black/25'
+                : 'bg-transparent text-warmIvory-100 border-transparent'
           }`}
         >
           <button
             type="button"
             onClick={() => jumpTo('opening')}
-            className="flex items-center gap-2.5 text-left group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-champagne-300 rounded-full px-1"
+            className="flex items-center gap-2.5 focus-visible:outline-none"
           >
             <span
-              className={`inline-block w-1.5 h-1.5 rounded-full transition-colors ${
-                isLightSection ? 'bg-mutedRose-500' : 'bg-champagne-300'
+              className={`w-1.5 h-1.5 rounded-full ${
+                isLight ? 'bg-crimson-600' : 'bg-champagne-300'
               }`}
             />
-            <span className="font-serif text-lg tracking-wider">
-              {yearLabel}
-            </span>
+            <span className="font-serif text-lg tracking-wider">{yearLabel}</span>
             <span
-              className={`hidden sm:inline text-[11px] uppercase tracking-editorial transition-opacity ${
-                isLightSection ? 'text-midnight-900/60' : 'text-ivory-100/55'
+              className={`hidden sm:inline text-[10px] uppercase tracking-[0.26em] ${
+                isLight ? 'text-wine-900/60' : 'text-champagne-200/70'
               }`}
             >
-              A Beautiful Beginning
+              A Little Romance
             </span>
           </button>
 
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenCustomize}
-              aria-label="Personalize messages and settings"
-              className={`inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs tracking-wide transition-colors border ${
-                isLightSection
-                  ? 'border-midnight-900/15 hover:bg-midnight-900/5 text-midnight-900'
-                  : 'border-ivory-100/20 hover:bg-ivory-100/10 text-ivory-100/85'
-              }`}
-            >
-              <SlidersHorizontal className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">Edit</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open chapter menu"
-              className={`md:hidden inline-flex items-center justify-center w-8 h-8 rounded-full border transition-colors ${
-                isLightSection
-                  ? 'border-midnight-900/15 text-midnight-900'
-                  : 'border-ivory-100/20 text-ivory-100'
-              }`}
-            >
-              <Menu className="w-4 h-4" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            aria-label="Open chapter menu"
+            className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] border transition-colors ${
+              isLight
+                ? 'border-wine-900/15 text-wine-900 hover:bg-wine-900/5'
+                : 'border-champagne-400/28 text-champagne-200 hover:bg-wine-800/50'
+            }`}
+          >
+            <span className="hidden sm:inline">Chapters</span>
+            <Menu className="w-3.5 h-3.5" />
+          </button>
         </div>
       </header>
 
-      {/* Quiet vertical chapter rail on desktop */}
+      {/* Subtle right-side chapter rail on desktop */}
       <nav
         aria-label="Chapters"
-        className="hidden md:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-4"
+        className="hidden lg:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3.5"
       >
         {chapters.map((chapter) => {
           const active = chapter.id === activeId;
@@ -118,19 +99,19 @@ export function NavigationBar({
               key={chapter.id}
               type="button"
               onClick={() => jumpTo(chapter.id)}
-              className="group flex items-center gap-3 focus-visible:outline-none"
               aria-label={`Go to ${chapter.label}`}
               aria-current={active ? 'location' : undefined}
+              className="group flex items-center gap-2.5 focus-visible:outline-none"
             >
               <span
-                className={`text-[10px] uppercase tracking-editorial transition-all duration-300 ${
+                className={`text-[9px] uppercase tracking-[0.22em] transition-opacity duration-300 ${
                   active
-                    ? isLightSection
-                      ? 'opacity-100 text-midnight-900'
+                    ? isLight
+                      ? 'opacity-100 text-crimson-600'
                       : 'opacity-100 text-champagne-200'
-                    : isLightSection
-                      ? 'opacity-0 group-hover:opacity-75 text-midnight-900'
-                      : 'opacity-0 group-hover:opacity-75 text-ivory-100'
+                    : isLight
+                      ? 'opacity-0 group-hover:opacity-75 text-wine-900'
+                      : 'opacity-0 group-hover:opacity-75 text-warmIvory-100'
                 }`}
               >
                 {chapter.label}
@@ -138,12 +119,12 @@ export function NavigationBar({
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   active
-                    ? isLightSection
-                      ? 'w-2 h-2 bg-midnight-900 shadow-[0_0_0_4px_rgba(16,22,43,0.12)]'
-                      : 'w-2 h-2 bg-champagne-300 shadow-[0_0_12px_rgba(243,217,164,0.8)]'
-                    : isLightSection
-                      ? 'w-1.5 h-1.5 bg-midnight-900/25 group-hover:bg-midnight-900/60'
-                      : 'w-1.5 h-1.5 bg-ivory-100/25 group-hover:bg-champagne-300/70'
+                    ? isLight
+                      ? 'w-2 h-2 bg-crimson-600'
+                      : 'w-2 h-2 bg-champagne-300 shadow-[0_0_10px_rgba(232,204,149,0.85)]'
+                    : isLight
+                      ? 'w-1.5 h-1.5 bg-wine-900/25 group-hover:bg-crimson-600/60'
+                      : 'w-1.5 h-1.5 bg-warmIvory-100/28 group-hover:bg-champagne-300/70'
                 }`}
               />
             </button>
@@ -151,45 +132,45 @@ export function NavigationBar({
         })}
       </nav>
 
-      {/* Mobile full-height translucent menu */}
+      {/* Chapter menu overlay */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[70] bg-midnight-950/92 backdrop-blur-xl flex flex-col justify-between p-8 md:hidden"
+            className="fixed inset-0 z-[70] bg-wine-950/94 backdrop-blur-xl flex flex-col justify-between p-8 sm:p-14"
           >
-            <div className="flex items-center justify-between">
-              <span className="font-serif text-xl text-champagne-200">
-                {yearLabel}
+            <div className="flex items-center justify-between max-w-4xl mx-auto w-full">
+              <span className="font-serif text-2xl text-champagne-200">
+                Happy New Year {yearLabel}
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close chapter menu"
-                className="w-10 h-10 rounded-full border border-ivory-100/20 flex items-center justify-center text-ivory-100"
+                className="w-10 h-10 rounded-full border border-champagne-400/30 flex items-center justify-center text-warmIvory-100 hover:border-champagne-200"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="flex flex-col gap-5">
+            <div className="flex flex-col gap-4 max-w-4xl mx-auto w-full">
               {chapters.map((chapter, idx) => (
                 <button
                   key={chapter.id}
                   type="button"
                   onClick={() => jumpTo(chapter.id)}
-                  className="text-left flex items-baseline gap-4 group"
+                  className="text-left flex items-baseline gap-5 group"
                 >
-                  <span className="text-xs text-champagne-400/70 tabular-nums">
+                  <span className="text-xs text-champagne-400/65 tabular-nums">
                     0{idx + 1}
                   </span>
                   <span
-                    className={`font-serif text-3xl transition-colors ${
+                    className={`font-serif text-3xl sm:text-5xl transition-colors ${
                       chapter.id === activeId
                         ? 'text-champagne-200 italic'
-                        : 'text-ivory-100/80 group-hover:text-champagne-200'
+                        : 'text-warmIvory-100/80 group-hover:text-blush-200'
                     }`}
                   >
                     {chapter.label}
@@ -198,8 +179,8 @@ export function NavigationBar({
               ))}
             </div>
 
-            <p className="text-xs text-ivory-100/45 tracking-wide">
-              Quietly crafted for a new year.
+            <p className="max-w-4xl mx-auto w-full text-xs tracking-[0.2em] uppercase text-warmIvory-100/40">
+              A little surprise crafted with warmth.
             </p>
           </motion.div>
         )}

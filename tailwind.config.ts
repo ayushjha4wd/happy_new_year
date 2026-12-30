@@ -5,43 +5,49 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        midnight: {
-          950: '#070B16',
-          900: '#0B1020',
-          850: '#10162B',
-          800: '#161E38',
+        wine: {
+          950: '#210610',
+          900: '#350B1B',
+          800: '#490F24',
+          700: '#5C142D',
+        },
+        crimson: {
+          600: '#8F2444',
+          500: '#A63053',
+          400: '#BF4A6B',
+        },
+        dustyRose: {
+          200: '#F0D5DC',
+          300: '#E2B4BF',
+          400: '#D69AA9',
+          500: '#BA7586',
+        },
+        blush: {
+          100: '#FBF0F2',
+          200: '#F0C9D1',
+          300: '#E6B2BE',
         },
         champagne: {
-          200: '#F8E9C8',
-          300: '#F3D9A4',
-          400: '#E6C792',
-          500: '#D4AC6D',
+          200: '#F5E4BE',
+          300: '#E8CC95',
+          400: '#D8B779',
+          500: '#B99556',
         },
-        mutedRose: {
-          200: '#EBD3D5',
-          300: '#D9B1B6',
-          400: '#C9959B',
-          500: '#A9757D',
-        },
-        ivory: {
-          50: '#FCF9F4',
-          100: '#F6F0E6',
-          200: '#ECE2D3',
-        },
-        lavender: {
-          200: '#DBD4EA',
-          300: '#C2B8D8',
-          400: '#A99FC4',
-          500: '#7E729E',
+        warmIvory: {
+          50: '#FFFAF5',
+          100: '#FFF5ED',
+          200: '#F6E6DA',
+          300: '#EBD3C4',
         },
       },
       fontFamily: {
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        sans: ['"Plus Jakarta Sans"', '"Inter"', 'system-ui', 'sans-serif'],
-        hand: ['"Caveat"', 'cursive'],
+        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        script: ['"Pinyon Script"', '"Dancing Script"', 'cursive'],
+        hand: ['"Dancing Script"', 'cursive'],
       },
       letterSpacing: {
-        editorial: '0.22em',
+        cinematic: '0.24em',
       },
     },
   },

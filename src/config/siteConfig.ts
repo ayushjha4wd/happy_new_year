@@ -1,306 +1,374 @@
-export type LittleThingMotif = 'star' | 'crescent' | 'flower' | 'spark' | 'ring';
+export type FloralKind = 'rose' | 'camellia' | 'peony' | 'blossom' | 'bud';
+export type WishObjectKind =
+  | 'rose'
+  | 'star'
+  | 'butterfly'
+  | 'lantern'
+  | 'petal'
+  | 'crescent'
+  | 'spark';
+export type MagicObjectKind = 'rose' | 'star' | 'heart' | 'butterfly' | 'comet';
 
-export interface LittleThingItem {
+export interface LittleThingFloral {
   id: string;
   label: string;
-  message: string;
-  motif: LittleThingMotif;
-  /** Percentage coordinates within the floating field (desktop layout). */
+  thought: string;
+  kind: FloralKind;
   x: number;
   y: number;
-  size: 'sm' | 'md' | 'lg';
-  tone: 'champagne' | 'rose' | 'lavender' | 'ivory';
+  tint: 'crimson' | 'rose' | 'blush' | 'gold';
 }
 
-export interface WishItem {
+export interface WishObject {
   id: string;
-  title: string;
-  detail: string;
-  ring: 1 | 2 | 3;
-  angleDeg: number;
-  tone: 'champagne' | 'rose' | 'lavender' | 'ivory';
+  wish: string;
+  kind: WishObjectKind;
+  x: number;
+  y: number;
 }
 
-export interface ChapterVisibility {
+export interface MagicSurprise {
+  id: string;
+  label: string;
+  kind: MagicObjectKind;
+  eyebrow: string;
+  message: string;
+  accent: string;
+}
+
+export interface ChapterFlags {
+  hero: boolean;
   thought: boolean;
   littleThings: boolean;
-  intentions: boolean;
-  possibilities: boolean;
   note: boolean;
-  beginning: boolean;
+  wishes: boolean;
+  magic: boolean;
+  possibilities: boolean;
+  finale: boolean;
 }
 
 export interface SiteConfig {
-  senderName: string;
+  creatorName: string;
   yearLabel: string;
-  themeTagline: string;
-  palette: {
-    midnight: string;
-    champagne: string;
-    mutedRose: string;
-    ivory: string;
-    lavender: string;
-  };
-  animations: {
-    enabled: boolean;
-    customCursor: boolean;
-    shootingStars: boolean;
-  };
   countdownTargetIso: string;
-  chapters: ChapterVisibility;
+  palette: {
+    wine: string;
+    burgundy: string;
+    crimson: string;
+    dustyRose: string;
+    blush: string;
+    champagne: string;
+    ivory: string;
+  };
+  effects: {
+    petals: boolean;
+    goldParticles: boolean;
+  };
+  chapters: ChapterFlags;
   opening: {
     lineOne: string;
     lineTwo: string;
+    invitation: string;
     ctaLabel: string;
-    hint: string;
+  };
+  hero: {
+    heading: string;
+    secondaryHeading: string;
+    supportingMessage: string;
+    creatorCredit: string;
   };
   thought: {
     eyebrow: string;
-    lineOne: string;
-    lineTwo: string;
-    caption: string;
+    lines: string[];
   };
   littleThings: {
     eyebrow: string;
     heading: string;
-    instruction: string;
-    items: LittleThingItem[];
-  };
-  intentions: {
-    eyebrow: string;
-    heading: string;
-    lines: string[];
-    closingNote: string;
-  };
-  possibilities: {
-    eyebrow: string;
-    heading: string;
-    instruction: string;
-    centerLabel: string;
-    wishes: WishItem[];
+    hint: string;
+    items: LittleThingFloral[];
   };
   note: {
     eyebrow: string;
     heading: string;
+    greeting: string;
     paragraphs: string[];
-    signaturePrefix: string;
-    surpriseLabel: string;
-    surpriseMessage: string;
+    closing: string;
+    signoff: string;
   };
-  beginning: {
+  wishes: {
     eyebrow: string;
-    stanzas: string[];
-    messageParagraphs: string[];
+    heading: string;
+    hint: string;
+    items: WishObject[];
+  };
+  magic: {
+    eyebrow: string;
+    heading: string;
+    hint: string;
+    items: MagicSurprise[];
+  };
+  possibilities: {
+    eyebrow: string;
+    lines: string[];
+  };
+  finale: {
+    intro: string;
+    lines: string[];
     headline: string;
-    wishLine: string;
-    signoffPrefix: string;
+    finalMessage: string;
+    signoffLine: string;
     replayLabel: string;
   };
 }
 
-export const STORAGE_KEY = 'beautiful_beginning_2027_config_v1';
+export const STORAGE_KEY = 'little_romance_2027_config_v1';
 
 export const DEFAULT_SITE_CONFIG: SiteConfig = {
-  senderName: 'Ayush',
+  creatorName: 'Ayush',
   yearLabel: '2027',
-  themeTagline:
-    "Some beginnings don't need a grand announcement. Sometimes, they just need a beautiful moment.",
-  palette: {
-    midnight: '#0B1020',
-    champagne: '#E6C792',
-    mutedRose: '#C9959B',
-    ivory: '#F6F0E6',
-    lavender: '#A99FC4',
-  },
-  animations: {
-    enabled: true,
-    customCursor: true,
-    shootingStars: true,
-  },
   countdownTargetIso: '2027-01-01T00:00:00',
+  palette: {
+    wine: '#350B1B',
+    burgundy: '#5C142D',
+    crimson: '#8F2444',
+    dustyRose: '#D69AA9',
+    blush: '#F0C9D1',
+    champagne: '#D8B779',
+    ivory: '#FFF5ED',
+  },
+  effects: {
+    petals: true,
+    goldParticles: true,
+  },
   chapters: {
+    hero: true,
     thought: true,
     littleThings: true,
-    intentions: true,
-    possibilities: true,
     note: true,
-    beginning: true,
+    wishes: true,
+    magic: true,
+    possibilities: true,
+    finale: true,
   },
   opening: {
-    lineOne: 'Every year brings a new beginning...',
-    lineTwo: 'And sometimes, the most beautiful beginnings are the unexpected ones.',
-    ctaLabel: "Let's Begin",
-    hint: 'Click anywhere on the sky to send a shooting star',
+    lineOne: 'Some things are better expressed in little moments...',
+    lineTwo: 'And this little surprise is one of them.',
+    invitation: 'A Little Something For You',
+    ctaLabel: 'Discover Your Surprise',
+  },
+  hero: {
+    heading: 'Happy New Year 2027 ❤️',
+    secondaryHeading:
+      'Some beginnings are unexpected. Some people make them beautiful.',
+    supportingMessage:
+      "Here's a little wish, a little smile and a little something made especially for you.",
+    creatorCredit: 'A little surprise by Ayush.',
   },
   thought: {
-    eyebrow: 'Chapter I — A Little Thought',
-    lineOne: 'Among all the things a new year brings...',
-    lineTwo: 'Sometimes, a new person becomes a rather beautiful thought.',
-    caption: 'Quietly written, without rush or noise.',
+    eyebrow: 'A Little Thought',
+    lines: [
+      'Sometimes, you meet someone...',
+      'And without any grand reason...',
+      'They bring a little extra warmth to an ordinary day.',
+      'Some conversations make you smile a little longer.',
+      'Some people simply make you curious to know them better.',
+    ],
   },
   littleThings: {
-    eyebrow: 'Chapter II — Little Things Matter',
-    heading: 'Small moments worth noticing',
-    instruction: 'Select each glowing light drifting across the sky to reveal a quiet thought.',
+    eyebrow: 'The Little Things',
+    heading: 'In a quiet rose garden',
+    hint: 'Touch each blossom to reveal the thought folded inside.',
     items: [
       {
-        id: 'lt-1',
-        label: 'Conversations',
-        message: 'Good conversations can make ordinary days special.',
-        motif: 'spark',
+        id: 'fl-1',
+        label: 'A Smile',
+        thought: 'Some smiles stay in your thoughts longer than expected.',
+        kind: 'rose',
         x: 18,
-        y: 28,
-        size: 'lg',
-        tone: 'champagne',
+        y: 30,
+        tint: 'crimson',
       },
       {
-        id: 'lt-2',
-        label: 'Warmth',
-        message: 'A genuine smile is always worth appreciating.',
-        motif: 'flower',
-        x: 74,
-        y: 24,
-        size: 'md',
-        tone: 'rose',
+        id: 'fl-2',
+        label: 'Conversations',
+        thought: 'A beautiful conversation can make an ordinary day special.',
+        kind: 'peony',
+        x: 76,
+        y: 26,
+        tint: 'blush',
       },
       {
-        id: 'lt-3',
-        label: 'Curiosity',
-        message: 'Sometimes getting to know someone is the nicest surprise.',
-        motif: 'crescent',
-        x: 49,
-        y: 52,
-        size: 'lg',
-        tone: 'lavender',
-      },
-      {
-        id: 'lt-4',
+        id: 'fl-3',
         label: 'Kindness',
-        message: 'Kindness never goes unnoticed.',
-        motif: 'star',
+        thought: 'Kindness has its own kind of beauty.',
+        kind: 'camellia',
+        x: 49,
+        y: 48,
+        tint: 'rose',
+      },
+      {
+        id: 'fl-4',
+        label: 'Simplicity',
+        thought: 'Sometimes the simplest moments become the sweetest ones.',
+        kind: 'blossom',
         x: 24,
         y: 74,
-        size: 'md',
-        tone: 'ivory',
+        tint: 'gold',
       },
       {
-        id: 'lt-5',
-        label: 'Patience',
-        message: 'Beautiful connections deserve time.',
-        motif: 'ring',
+        id: 'fl-5',
+        label: 'Curiosity',
+        thought: 'Getting to know someone can be a beautiful adventure.',
+        kind: 'bud',
         x: 78,
-        y: 70,
-        size: 'lg',
-        tone: 'champagne',
-      },
-    ],
-  },
-  intentions: {
-    eyebrow: 'Chapter III — No Expectations, Just Good Intentions',
-    heading: 'An unhurried kind of beginning',
-    lines: [
-      'Not everything needs to be figured out immediately.',
-      'Some things are better when they happen naturally.',
-      'Good conversations, mutual respect, genuine smiles and a little curiosity...',
-      "Sometimes that's a lovely place to begin.",
-    ],
-    closingNote: 'No pressure, no script — just genuine warmth.',
-  },
-  possibilities: {
-    eyebrow: 'Chapter IV — A Year Full of Possibilities',
-    heading: 'Quiet wishes drifting into 2027',
-    instruction: 'Touch any star in orbit to read the wish it carries for your year.',
-    centerLabel: '2027',
-    wishes: [
-      {
-        id: 'w-1',
-        title: 'More reasons to smile',
-        detail: 'Light moments that linger well past the evening.',
-        ring: 1,
-        angleDeg: 325,
-        tone: 'champagne',
-      },
-      {
-        id: 'w-2',
-        title: 'New opportunities',
-        detail: 'Open doors that match everything you care about.',
-        ring: 1,
-        angleDeg: 145,
-        tone: 'ivory',
-      },
-      {
-        id: 'w-3',
-        title: 'Dreams becoming reality',
-        detail: 'Steady progress on the goals you keep close.',
-        ring: 2,
-        angleDeg: 262,
-        tone: 'lavender',
-      },
-      {
-        id: 'w-4',
-        title: 'Peaceful days',
-        detail: 'Calm mornings, unhurried tea, and quiet clarity.',
-        ring: 2,
-        angleDeg: 205,
-        tone: 'rose',
-      },
-      {
-        id: 'w-5',
-        title: 'Unexpected happiness',
-        detail: 'Gentle surprises on the most ordinary Tuesdays.',
-        ring: 2,
-        angleDeg: 45,
-        tone: 'champagne',
-      },
-      {
-        id: 'w-6',
-        title: 'Beautiful experiences',
-        detail: 'Places, stories, and evenings worth remembering.',
-        ring: 3,
-        angleDeg: 95,
-        tone: 'ivory',
-      },
-      {
-        id: 'w-7',
-        title: 'Personal growth',
-        detail: 'Becoming even more proud of the person you are.',
-        ring: 3,
-        angleDeg: 175,
-        tone: 'lavender',
-      },
-      {
-        id: 'w-8',
-        title: 'Genuine connections',
-        detail: 'People who listen warmly and value who you are.',
-        ring: 3,
-        angleDeg: 355,
-        tone: 'rose',
+        y: 72,
+        tint: 'crimson',
       },
     ],
   },
   note: {
-    eyebrow: 'Chapter V — A Little Note',
-    heading: 'Just a little note for you...',
+    eyebrow: 'A Little Note From Ayush',
+    heading: 'A Little Note From Me...',
+    greeting: 'Hey You,',
     paragraphs: [
-      "I don't know what this new year has planned, but I genuinely hope it brings you everything you've been working towards and many beautiful moments you haven't even imagined yet.",
-      'Keep smiling, keep growing and never stop being yourself.',
+      'I wanted to make something a little different for this New Year.',
+      'I may not have the perfect words, but I genuinely hope this year brings you happiness, success, peaceful days and countless reasons to smile.',
+      "It's nice when someone unexpectedly becomes a beautiful thought in your day.",
+      "I'd love to know you better, share some lovely conversations and create a few beautiful moments along the way.",
+      'No rush, no expectations. Just a genuine wish for something nice to begin.',
     ],
-    signaturePrefix: '—',
-    surpriseLabel: 'A quiet postscript',
-    surpriseMessage:
-      'P.S. Whenever a conversation feels effortless, it is usually worth having one more. Wishing you the gentlest start to 2027.',
+    closing: 'Happy New Year 2027.',
+    signoff: 'With warm wishes,',
   },
-  beginning: {
-    eyebrow: 'Final Chapter — Maybe This Is The Beginning',
-    stanzas: ['New year.', 'New possibilities.', 'Perhaps a beautiful beginning.'],
-    messageParagraphs: [
-      "I don't know what tomorrow holds, and that's perfectly okay.",
-      "But I'd be happy to know you a little better, share a few more conversations and see where this journey naturally takes us.",
-      'No expectations. No rush. Just a genuine wish for something beautiful.',
+  wishes: {
+    eyebrow: 'Little Wishes, Big Dreams',
+    heading: 'Seven wishes carried by light',
+    hint: 'Select any floating rose, star, or butterfly to read its wish.',
+    items: [
+      {
+        id: 'wi-1',
+        wish: 'May your smile never lose its brightness.',
+        kind: 'rose',
+        x: 14,
+        y: 24,
+      },
+      {
+        id: 'wi-2',
+        wish: 'May your dreams come closer every day.',
+        kind: 'star',
+        x: 48,
+        y: 16,
+      },
+      {
+        id: 'wi-3',
+        wish: 'May you find happiness in little things.',
+        kind: 'butterfly',
+        x: 82,
+        y: 26,
+      },
+      {
+        id: 'wi-4',
+        wish: 'May life surprise you with beautiful opportunities.',
+        kind: 'lantern',
+        x: 26,
+        y: 54,
+      },
+      {
+        id: 'wi-5',
+        wish: 'May you always have peace in your heart.',
+        kind: 'crescent',
+        x: 70,
+        y: 52,
+      },
+      {
+        id: 'wi-6',
+        wish: 'May you become everything you dream of being.',
+        kind: 'spark',
+        x: 20,
+        y: 80,
+      },
+      {
+        id: 'wi-7',
+        wish: 'May this year be full of lovely surprises.',
+        kind: 'petal',
+        x: 78,
+        y: 79,
+      },
     ],
-    headline: 'HAPPY NEW YEAR 2027',
-    wishLine: 'May this year be kind to you.',
-    signoffPrefix: 'With warm wishes,',
-    replayLabel: 'Return to the night sky',
+  },
+  magic: {
+    eyebrow: 'A Little Magic',
+    heading: 'Pick A Little Something',
+    hint: 'Each keepsake holds a small surprise — tap one to unfold it.',
+    items: [
+      {
+        id: 'mg-rose',
+        label: 'A glowing rose',
+        kind: 'rose',
+        eyebrow: 'Admiration',
+        message:
+          'You have a rare way of standing out softly — without ever having to try.',
+        accent: '#D69AA9',
+      },
+      {
+        id: 'mg-star',
+        label: 'A golden star',
+        kind: 'star',
+        eyebrow: 'A quiet compliment',
+        message:
+          'Talking to you has genuinely been one of my favourite parts of ending 2026.',
+        accent: '#E8CC95',
+      },
+      {
+        id: 'mg-heart',
+        label: 'An illuminated heart',
+        kind: 'heart',
+        eyebrow: 'Warmth',
+        message:
+          'No grand speeches — just sincere warmth and a quiet hope to see you smile today.',
+        accent: '#E6B2BE',
+      },
+      {
+        id: 'mg-butterfly',
+        label: 'A glowing butterfly',
+        kind: 'butterfly',
+        eyebrow: 'Possibility',
+        message:
+          'Here is to a few more lovely conversations and effortless afternoons in 2027.',
+        accent: '#F5E4BE',
+      },
+      {
+        id: 'mg-comet',
+        label: 'A tiny shooting star',
+        kind: 'comet',
+        eyebrow: 'Make a wish',
+        message:
+          'Close your eyes for a second and keep one wish just for yourself. May 2027 answer it gently.',
+        accent: '#D8B779',
+      },
+    ],
+  },
+  possibilities: {
+    eyebrow: 'No Rush, Just Possibilities',
+    lines: [
+      "I don't know what the future has planned.",
+      'But I believe beautiful things deserve a chance to unfold naturally.',
+      'Good conversations, genuine smiles and little moments...',
+      "Sometimes, that's a lovely place to begin.",
+    ],
+  },
+  finale: {
+    intro: 'One more thing before you go...',
+    lines: [
+      'I hope 2027 gives you more happiness than you imagined.',
+      'More beautiful mornings.',
+      'More reasons to smile.',
+      'More dreams coming true.',
+      'And perhaps a few unexpected moments that turn into beautiful memories.',
+    ],
+    headline: 'HAPPY NEW YEAR 2027 ❤️',
+    finalMessage: 'Maybe this is the beginning of something beautiful.',
+    signoffLine: 'With warm wishes and a little affection,',
+    replayLabel: 'Begin again from the rose',
   },
 };

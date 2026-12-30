@@ -3,55 +3,65 @@
 @tailwind utilities;
 
 :root {
-  --bg-midnight: #0b1020;
-  --accent-champagne: #e6c792;
-  --accent-rose: #c9959b;
-  --accent-lavender: #a99fc4;
-  --ink-ivory: #f6f0e6;
+  --wine: #350b1b;
+  --burgundy: #5c142d;
+  --crimson: #8f2444;
+  --dusty-rose: #d69aa9;
+  --blush: #f0c9d1;
+  --champagne: #d8b779;
+  --ivory: #fff5ed;
 }
 
 @layer base {
   html {
-    background-color: #070b16;
-    color: #f6f0e6;
+    background-color: #210610;
+    color: #fff5ed;
     scroll-behavior: smooth;
   }
 
   body {
+    background-color: #210610;
     overflow-x: hidden;
-    background-color: #070b16;
   }
 }
 
-/* Soft editorial ivory paper texture (no cliché parchment/wedding styling) */
-.paper-surface {
-  background-color: #f7f1e7;
+/* Tactile luxury cotton paper texture for handwritten letter */
+.letter-paper {
+  background-color: #fff5ed;
   background-image:
-    radial-gradient(rgba(16, 22, 43, 0.03) 1px, transparent 0),
-    linear-gradient(175deg, #fbf7f0 0%, #f3eadb 100%);
-  background-size: 28px 28px, 100% 100%;
+    radial-gradient(rgba(92, 20, 45, 0.04) 0.9px, transparent 0),
+    radial-gradient(rgba(216, 183, 121, 0.08) 1px, transparent 0),
+    linear-gradient(172deg, #fffaf5 0%, #fff1e5 55%, #f6e4d6 100%);
+  background-size: 26px 26px, 44px 44px, 100% 100%;
+  background-position: 0 0, 12px 14px, 0 0;
 }
 
-/* Warm light-leak shimmer gliding over oversized editorial serif text */
-.champagne-sheen {
+/* Velvet fabric grain overlay */
+.velvet-grain {
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 245, 237, 0.06) 0.65px, transparent 0.65px);
+  background-size: 4px 4px;
+  opacity: 0.2;
+}
+
+/* Luminous champagne gold text gradient */
+.gold-shimmer {
   background: linear-gradient(
-    110deg,
-    #f6f0e6 0%,
-    #f6f0e6 34%,
-    #f3d9a4 48%,
-    #e6c792 54%,
-    #d9b1b6 62%,
-    #f6f0e6 76%,
-    #f6f0e6 100%
+    112deg,
+    #fff5ed 0%,
+    #f5e4be 28%,
+    #d8b779 50%,
+    #f0c9d1 66%,
+    #fff5ed 100%
   );
   background-size: 240% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: sheenGlide 9s ease-in-out infinite;
+  animation: goldShimmer 10s ease-in-out infinite;
 }
 
-@keyframes sheenGlide {
+@keyframes goldShimmer {
   0%,
   100% {
     background-position: 100% 50%;
@@ -61,67 +71,93 @@
   }
 }
 
-@keyframes orbitSpinSlow {
-  from {
-    transform: rotate(0deg);
+@keyframes butterflyFlutter {
+  0%,
+  100% {
+    transform: scaleX(1);
   }
-  to {
-    transform: rotate(360deg);
+  50% {
+    transform: scaleX(0.45);
   }
 }
 
-.orbit-ring-slow {
-  animation: orbitSpinSlow 72s linear infinite;
+.butterfly-wings {
+  transform-origin: center;
+  animation: butterflyFlutter 0.65s ease-in-out infinite;
 }
 
-.orbit-ring-reverse {
-  animation: orbitSpinSlow 96s linear infinite reverse;
+@keyframes candleFlicker {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(1);
+  }
+  40% {
+    opacity: 0.56;
+    transform: scale(1.04);
+  }
+  70% {
+    opacity: 0.36;
+    transform: scale(0.98);
+  }
 }
 
-/* Delicate film grain overlay */
-.grain-overlay {
+.candle-glow {
+  animation: candleFlicker 4.2s ease-in-out infinite;
+}
+
+/* Delicate falling petal animation */
+@keyframes petalDrift {
+  0% {
+    transform: translate3d(0, -12vh, 0) rotate(0deg) rotateY(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 80px), 110vh, 0) rotate(290deg) rotateY(180deg);
+    opacity: 0;
+  }
+}
+
+.falling-petal {
+  position: fixed;
+  top: -32px;
   pointer-events: none;
-  background-image: radial-gradient(rgba(246, 240, 230, 0.06) 0.7px, transparent 0.7px);
-  background-size: 4px 4px;
-  opacity: 0.22;
+  z-index: 2;
+  animation: petalDrift linear infinite;
 }
 
-/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #070b16;
+  background: #210610;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(230, 199, 146, 0.28);
+  background: rgba(216, 183, 121, 0.32);
   border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(230, 199, 146, 0.5);
-}
-
-/* Desktop custom cursor hiding native dot smoothly only when enabled */
-@media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor,
-  body.has-custom-cursor a,
-  body.has-custom-cursor button,
-  body.has-custom-cursor [role='button'] {
-    cursor: none;
-  }
+  background: rgba(216, 183, 121, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .champagne-sheen {
-    animation: none;
-    background: none;
-    color: #f3d9a4;
+  .gold-shimmer,
+  .butterfly-wings,
+  .candle-glow,
+  .falling-petal {
+    animation: none !important;
   }
-  .orbit-ring-slow,
-  .orbit-ring-reverse {
-    animation: none;
+  .gold-shimmer {
+    background: none;
+    color: #e8cc95;
   }
 }
